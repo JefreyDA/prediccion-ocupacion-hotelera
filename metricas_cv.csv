@@ -1,0 +1,9 @@
+﻿Variables,Modelo,MAE_CV,MAE_std,RMSE_CV,R2_CV
+Mes t + rezagos,XGBoost,4.16,0.099,6.782,0.811
+Solo mes t,XGBoost,4.265,0.101,6.794,0.81
+Mes t + rezagos,RandomForest,4.291,0.14,6.982,0.8
+Mes t + rezagos,Ridge,4.388,0.051,6.91,0.804
+Solo mes t,RandomForest,4.443,0.128,7.063,0.795
+Solo mes t,Ridge,4.663,0.085,7.212,0.786
+-,Baseline último valor (t),4.736,,7.831,0.748
+-,Baseline mismo mes año anterior,7.187,,11.415,0.448

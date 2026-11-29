@@ -1,0 +1,4 @@
+﻿Modelo,Filas,MAE,RMSE,R2
+Baseline último valor (t),9203,4.382,7.186,0.791
+Baseline mismo mes año anterior,9113,6.168,9.542,0.628
+XGBoost optimizado (Mes t + rezagos),9203,3.627,5.767,0.866

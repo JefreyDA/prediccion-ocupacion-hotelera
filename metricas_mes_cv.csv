@@ -1,0 +1,4 @@
+﻿Representación,MAE_CV,MAE_std,RMSE_CV,R2_CV
+MES numérico (1-12),4.806,0.125,7.4,0.775
+MES one-hot,4.663,0.085,7.212,0.786
+MES seno/coseno,4.791,0.115,7.361,0.778
