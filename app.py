@@ -192,8 +192,8 @@ if pagina != "📊 Exploración de datos":
         st.info("Sube los CSV exportados por la sección 11 del notebook a la carpeta indicada.")
         st.stop()
 
-  st.sidebar.markdown("---")
-  st.sidebar.subheader("🧠 Modelo de predicción")
+    st.sidebar.markdown("---")
+    st.sidebar.subheader("🧠 Modelo de predicción")
     modelo_subido = st.sidebar.file_uploader(
         "Sube modelo_tnoh.joblib desde tu computadora",
         type=["joblib"],
