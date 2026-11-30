@@ -13,7 +13,11 @@ Para la página de Exploración se necesitan además los CSV originales de MINCE
 import os
 import glob
 import io
+import sys
+import importlib.util
 
+st.write("Python:", sys.executable)
+st.write("Joblib:", importlib.util.find_spec("joblib"))
 import joblib
 import matplotlib.pyplot as plt
 import numpy as np
