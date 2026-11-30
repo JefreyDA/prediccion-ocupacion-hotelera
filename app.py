@@ -193,36 +193,53 @@ if pagina != "📊 Exploración de datos":
         st.stop()
 
     
-# ----------------------------------------------------------------------------
-# Carga del modelo desde salidas-hito2
-# ----------------------------------------------------------------------------
-ruta_modelo = os.path.join(RUTA_SALIDAS, "modelo_tnoh.joblib")
+ st.sidebar.markdown("---")
+    st.sidebar.subheader("🧠 Modelo de predicción")
+    modelo_subido = st.sidebar.file_uploader(
+        "Sube modelo_tnoh.joblib desde tu computadora",
+        type=["joblib"],
+        help="Selecciona el archivo modelo_tnoh.joblib exportado desde la sección 11 de Google Colab."
+    )
 
-if not os.path.isfile(ruta_modelo):
-    st.error(f"No se encontró el modelo: {ruta_modelo}")
-    st.stop()
+    try:
+        if modelo_subido is not None:
+            contenido_modelo = modelo_subido.getvalue()
+            if len(contenido_modelo) < 1024:
+                raise ValueError(
+                    f"El archivo subido pesa solo {len(contenido_modelo)} bytes. "
+                    "No parece ser el modelo entrenado completo."
+                )
+            if contenido_modelo.startswith(b"version https://git-lfs.github.com/spec/v1"):
+                raise ValueError("Seleccionaste un puntero Git LFS, no el archivo binario del modelo.")
+            paquete = joblib.load(io.BytesIO(contenido_modelo))
+            st.sidebar.success("Modelo cargado desde tu computadora.")
+        else:
+            ruta_modelo = os.path.join(RUTA_SALIDAS, "modelo_tnoh.joblib")
+            if not os.path.isfile(ruta_modelo):
+                st.warning("Todavía no hay un modelo disponible. Sube `modelo_tnoh.joblib` en la barra lateral para habilitar la predicción.")
+                st.stop()
+            if os.path.getsize(ruta_modelo) < 1024:
+                raise ValueError(
+                    f"El archivo de la carpeta pesa solo {os.path.getsize(ruta_modelo)} bytes. "
+                    "Sube el modelo completo usando el botón de la barra lateral."
+                )
+            with open(ruta_modelo, "rb") as f:
+                cabecera = f.read(100)
+            if cabecera.startswith(b"version https://git-lfs.github.com/spec/v1"):
+                raise ValueError("El archivo local es un puntero Git LFS, no el modelo binario.")
+            paquete = cargar_modelo(RUTA_SALIDAS)
 
-if os.path.getsize(ruta_modelo) < 1024:
-    st.error("El archivo modelo_tnoh.joblib parece estar vacío o incompleto.")
-    st.stop()
-
-try:
-    paquete = cargar_modelo(RUTA_SALIDAS)
-
-    claves = {"modelo", "cat_cols", "num_cols"}
-
-    if not isinstance(paquete, dict) or not claves.issubset(paquete):
-        raise ValueError(
-            "El modelo no contiene las claves esperadas: "
-            "modelo, cat_cols y num_cols."
-        )
-
-    st.sidebar.success("Modelo predictivo cargado correctamente.")
-
-except Exception as e:
-    st.error("No se pudo cargar el modelo predictivo.")
-    st.code(f"{type(e).__name__}: {e}")
-    st.stop()
+        claves = {"modelo", "cat_cols", "num_cols"}
+        if not isinstance(paquete, dict) or not claves.issubset(paquete):
+            raise ValueError(
+                "El archivo no contiene las claves esperadas: modelo, cat_cols y num_cols. "
+                "Vuelve a exportarlo desde la sección 11 del notebook."
+            )
+    except Exception as e:
+        st.error("No se pudo cargar el modelo de predicción.")
+        st.code(f"{type(e).__name__}: {e}")
+        st.info("Comprueba que el archivo .joblib se pueda abrir en Google Colab y que las versiones de Python y librerías sean compatibles.")
+        st.stop()
 
 
     pronostico = cargar_csv(RUTA_SALIDAS, "pronostico_siguiente_mes.csv")
